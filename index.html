@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="WinterShield AI environmental safety dashboard.">
+  <title>WinterShield AI — Environmental Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow glow-a"></div><div class="bg-glow glow-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="WinterShield home">
+        <span class="brand-icon">✳</span><span class="brand-copy"><b>WinterShield</b><small>ENVIRONMENTAL AI</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#weather"><span>☼</span> Weather</a>
+        <a class="nav-link" href="#air-quality"><span>◉</span> Air quality</a>
+        <a class="nav-link" href="#guidance"><span>✧</span> Safety guidance</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-weather">
+          <span class="side-weather-icon">☁</span>
+          <div><b id="side-temp">--°</b><small id="side-city">Choose a location</small></div>
+        </div>
+        <div class="sidebar-note"><span class="pulse-dot"></span> Environmental monitor</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-icon">✳</span><b>WinterShield</b></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions">
+          <span class="live-status"><i></i> LIVE DASHBOARD</span>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="overline">ENVIRONMENTAL INTELLIGENCE PLATFORM</p>
+          <h1>Good day. Stay <span>weather-aware.</span></h1>
+          <p class="welcome-sub">A clearer picture of the conditions around you, before you step outside.</p>
+        </div>
+        <div class="date-widget"><span class="date-icon">◷</span><div><b id="current-date">Today</b><small id="current-time">--:--</small></div></div>
+      </section>
+
+      <section class="search-panel" aria-label="Location search">
+        <div class="search-main">
+          <div class="search-title"><span class="pin-icon">⌖</span><div><b>Explore a location</b><small>Search a city or use your current location</small></div></div>
+          <form id="search-form" class="search-form">
+            <div class="search-wrap">
+              <span class="search-glass">⌕</span>
+              <input id="city-input" type="search" placeholder="Try Bengaluru, Delhi, Mumbai..." autocomplete="off" aria-label="Search city">
+              <div class="suggestions" id="suggestions" hidden></div>
+            </div>
+            <button class="btn btn-primary" id="search-button" type="submit">Search <span>↗</span></button>
+          </form>
+        </div>
+        <div class="search-tools">
+          <button class="btn btn-location" id="location-button" type="button">◎ <span>Use my location</span></button>
+          <button class="btn btn-quiet" id="refresh-button" type="button" disabled>↻ Refresh</button>
+          <span class="search-hint">Location access is optional</span>
+        </div>
+      </section>
+
+      <div class="message-bar" id="status-message" role="status" aria-live="polite"><span class="message-symbol">✦</span><span id="status-text">Search for a city to load its environmental conditions.</span></div>
+
+      <section class="overview-grid">
+        <article class="location-card">
+          <div class="card-topline"><span class="eyebrow">YOUR SELECTED LOCATION</span><span class="location-tag"><i></i> LOCATION</span></div>
+          <div class="location-main"><div><h2 id="location-name">No location selected</h2><p id="location-detail">Choose a city to get started</p></div><div class="location-art">⌖</div></div>
+          <div class="location-bottom"><span>Last updated</span><b id="updated-at">Waiting for data</b></div>
+        </article>
+        <article class="risk-card caution-idle" id="caution-card">
+          <div class="risk-top"><span class="eyebrow">ENVIRONMENTAL CAUTION</span><span class="risk-orbit">✳</span></div>
+          <div class="risk-main"><div class="risk-score" id="risk-score">—</div><div><span class="risk-label" id="caution-level">Awaiting data</span><span class="risk-chip" id="caution-chip">NO ASSESSMENT</span></div></div>
+          <p id="caution-reason">Your rule-based caution assessment will appear here once data is available.</p>
+          <div class="risk-track"><span id="risk-track-fill"></span></div>
+          <small class="risk-foot">Rule-based indicator · Not an official warning</small>
+        </article>
+      </section>
+
+      <section class="section" id="weather">
+        <div class="section-heading"><div><span class="eyebrow">THE OUTDOOR PICTURE</span><h2>Weather conditions</h2></div><span class="section-aside">CURRENT CONDITIONS</span></div>
+        <div class="weather-grid">
+          <button class="metric-card feature-metric" data-detail="temperature" type="button">
+            <div class="metric-head"><span class="metric-icon sun">☼</span><span class="metric-name">TEMPERATURE</span><span class="metric-more">↗</span></div>
+            <div class="metric-number" id="temperature">—<small>°C</small></div><p>Air temperature</p><div class="mini-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </button>
+          <button class="metric-card" data-detail="humidity" type="button">
+            <div class="metric-head"><span class="metric-icon water">◌</span><span class="metric-name">HUMIDITY</span><span class="metric-more">↗</span></div>
+            <div class="metric-number" id="humidity">—<small>%</small></div><p>Relative humidity</p><div class="metric-bottom"><span>Moisture in the air</span><b>01</b></div>
+          </button>
+          <button class="metric-card" data-detail="wind" type="button">
+            <div class="metric-head"><span class="metric-icon wind">≋</span><span class="metric-name">WIND SPEED</span><span class="metric-more">↗</span></div>
+            <div class="metric-number" id="wind">—<small>km/h</small></div><p>Near-surface wind</p><div class="metric-bottom"><span>Wind conditions</span><b>02</b></div>
+          </button>
+          <button class="metric-card" data-detail="visibility" type="button">
+            <div class="metric-head"><span class="metric-icon visibility">◉</span><span class="metric-name">VISIBILITY</span><span class="metric-more">↗</span></div>
+            <div class="metric-number" id="visibility">—<small>km</small></div><p>Horizontal visibility</p><div class="metric-bottom"><span>Travel awareness</span><b>03</b></div>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="air-quality">
+        <div class="section-heading"><div><span class="eyebrow">WHAT'S IN THE AIR</span><h2>Air quality overview</h2></div><span class="section-aside">MODELLED INDICATORS</span></div>
+        <div class="air-layout">
+          <article class="air-panel">
+            <div class="air-panel-heading"><div><span class="eyebrow">PARTICULATE MATTER</span><h3>Particle concentration</h3></div><span class="air-badge">μg/m³</span></div>
+            <div class="particle-row"><div class="particle-info"><span class="particle-dot dot-blue"></span><div><b>PM2.5</b><small>Fine particles</small></div></div><strong id="pm25">—</strong></div>
+            <div class="particle-row"><div class="particle-info"><span class="particle-dot dot-teal"></span><div><b>PM10</b><small>Coarse particles</small></div></div><strong id="pm10">—</strong></div>
+            <p class="panel-footnote">Lower particle concentrations generally indicate cleaner air. Values depend on the connected data source.</p>
+          </article>
+          <article class="aqi-panel">
+            <div class="air-panel-heading"><div><span class="eyebrow">AIR QUALITY INDEX</span><h3>Index snapshot</h3></div><span class="aqi-info" title="AQI type is identified from the API response.">i</span></div>
+            <div class="aqi-content"><div class="gauge-wrap"><svg class="aqi-gauge" viewBox="0 0 220 130" role="img" aria-label="AQI gauge"><path class="gauge-track" d="M 22 112 A 88 88 0 0 1 198 112"/><path class="gauge-progress" id="gauge-progress" d="M 22 112 A 88 88 0 0 1 198 112"/></svg><div class="gauge-value" id="aqi">—</div><div class="gauge-caption" id="aqi-label">AQI type not supplied</div></div><div class="gauge-legend"><span><i class="legend-good"></i>Good</span><span><i class="legend-mid"></i>Moderate</span><span><i class="legend-high"></i>High</span></div></div>
+            <p class="panel-footnote">Displayed as US AQI or European AQI when identified by the service. Never labelled CPCB India AQI.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section guidance-section" id="guidance">
+        <div class="section-heading"><div><span class="eyebrow">SMALL STEPS, SMARTER JOURNEYS</span><h2>Safety guidance</h2></div><span class="section-aside">PRACTICAL TIPS</span></div>
+        <div class="guidance-grid" id="tips-list">
+          <article class="tip-card"><span class="tip-icon">↗</span><div><b>Plan ahead</b><p>Check local conditions before starting your journey.</p></div><span class="tip-index">01</span></article>
+          <article class="tip-card"><span class="tip-icon">〰</span><div><b>Move carefully in fog</b><p>Slow down and maintain a safe distance when visibility is poor.</p></div><span class="tip-index">02</span></article>
+          <article class="tip-card"><span class="tip-icon">✧</span><div><b>Stay informed</b><p>Follow local authority guidance if conditions change.</p></div><span class="tip-index">03</span></article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand"><span class="brand-icon small">✳</span><b>WinterShield AI</b><span class="footer-caption">INFORMED OUTDOOR DECISIONS</span></div>
+        <p>Weather and air-quality data attribution: Open-Meteo. Data availability and update frequency depend on the connected service.</p>
+        <p class="disclaimer">WinterShield provides informational environmental indicators based on third-party modelled data. It is not an official weather warning, medical assessment or guarantee of road safety. Conditions can change quickly. Follow local authorities and official IMD/CPCB advisories.</p>
+        <div class="footer-bottom"><span>© WINTERSHIELD AI</span><span>BUILT FOR A MORE AWARE TOMORROW</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="detail-dialog" class="detail-dialog">
+    <div class="dialog-head"><span class="eyebrow">INDICATOR DETAILS</span><button id="dialog-close" class="icon-button" type="button" aria-label="Close">×</button></div>
+    <h2 id="dialog-title">Indicator</h2><p id="dialog-copy">Details will appear here.</p>
+  </dialog>
+</body>
+</html>
